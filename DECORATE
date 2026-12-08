@@ -188,7 +188,7 @@ Actor IsTacticalClass : Inventory {} //Fake item to fix the lag.
 // #include "actors/Weapons/Slot2/MP40.dec"
 #include "actors/Weapons/Slot3/AUTOSHOTGUN.dec"
 #include "actors/Weapons/Slot4/Carbine.dec"
-#include "actors/Weapons/Slot5/Nailgun.dec"
+// #include "actors/Weapons/Slot5/Nailgun.dec"
 #include "actors/Weapons/Slot4/LMG.dec"
 //#include "actors/Weapons/Slot6/SUPERGL.dec"
 // #include "actors/Weapons/Slot8/CRYORIFLE.dec"
