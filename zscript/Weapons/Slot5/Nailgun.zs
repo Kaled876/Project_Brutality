@@ -223,7 +223,7 @@ class PB_Nailgun : PB_WeaponBase
 			else if(empty)
 				A_SetWeaponSprite(emptyChamberJavelin);
 			else if(unloaded && empty)
-				A_SetWeaponSprite(emptyJavelin)
+				A_SetWeaponSprite(emptyJavelin);
 			else
 				A_SetWeaponSprite(javelin);
 		}
@@ -297,7 +297,7 @@ class PB_Nailgun : PB_WeaponBase
 			N0N0 VWXYZ 1 {
 				A_Setroll(roll+0.5, SPF_INTERPOLATE);
 				return A_DoPBWeaponAction();
-			}
+			};
 			N0N1 ABCDEF 1 {
 				A_Setroll(roll+0.5, SPF_INTERPOLATE);
 				return A_DoPBWeaponAction();
@@ -423,7 +423,7 @@ class PB_Nailgun : PB_WeaponBase
 			J0N3 ABCD 0;
 			N1N1 ABCD 0;
 			N1N2 ABCD 0;
-			N1N0 ABCD 1 setNailguntSprite("J0N0", "N1N2", "N1N1", "J0N3", "J0N1", "J0N2");
+			N1N0 ABCD 1 setNailgunSprite("J0N0", "N1N2", "N1N1", "J0N3", "J0N1", "J0N2");
 			Goto Ready3;
 		
 		Ready3:
@@ -434,7 +434,7 @@ class PB_Nailgun : PB_WeaponBase
 		ReadyToFire:
 			TNT1 A 0 A_Overlay(COOLING_OVERLAY,"Cooling",true);
 			N1N0 D 1 {
-				setNailguntSprite("J0N0", "N1N2", "N1N1", "J0N3", "J0N1", "J0N2");
+				setNailgunSprite("J0N0", "N1N2", "N1N1", "J0N3", "J0N1", "J0N2");
 				A_Overlay(SELECT_OVERLAY,"HeatOverlayIdle");
 				return A_DoPBWeaponAction(WRF_ALLOWRELOAD);
 			}
@@ -681,7 +681,7 @@ class PB_Nailgun : PB_WeaponBase
 				A_StartSound("weapons/nailgun/javelinfire", CHAN_AUTO);
 				A_GunFlash;
 				PB_WeaponRecoil(-2.5,+0.2);
-				if(PB_GetMagUnloaded()) {A_SetWeaponSprite("J1N1");}
+				setNailgunSprite("J1N1");
 			}
 			TNT1 A 0 A_JumpIf(PB_GetMagUnloaded(),"FireJavelinUnloaded");
 			J1N0 B 1 {
@@ -727,11 +727,11 @@ class PB_Nailgun : PB_WeaponBase
 				A_ClearOverlays(3, 3);
 			}
 			J3N0 ABCDEFABCDEFGHIJKLMKLMNOPNOPQRST 1 {
-				A_GunFlash2;
+				A_GunFlash2();
 				PB_ModifyOverheat(15);
 			}
 			TNT1 A 0 {
-				A_GunFlash2;
+				A_GunFlash2();
 				PB_ModifyOverheat(20);
 			}
 		AltJavelinHold:
@@ -815,65 +815,59 @@ class PB_Nailgun : PB_WeaponBase
 			N0ND A 0;
 			N3N0 ABCDEFG 1 {
 				A_SetRoll(roll-0.2, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NA");}
+				setNailgunSprite("N0NA");
 			}
-			N3N0 HI 1 {
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NA");}
-			}
+			N3N0 HI 1 setNailgunSprite("N0NA");
 			N3N0 KLMNOPQ 1 {
 				A_SetRoll(roll-0.1, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NA");}
+				setNailgunSprite("N0NA");
 			}
 			TNT1 A 0 A_StartSound("weapons/nailgun/inspect4", CHAN_AUTO);
 			N3N0 RSTUVWXY 1 {
 				A_SetRoll(roll+0.1, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NA");}
+				setNailgunSprite("N0NA");
 			}
-			N3N0 Z 1 {
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NA");}
-			}
+			N3N0 Z 1 setNailgunSprite("N0NA");
 			N3N1 ABCDE 1 {
 				A_SetRoll(roll+0.2, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NB");}
+				setNailgunSprite("N0NB");
 			}
 			TNT1 A 0 {
 				A_StartSound("weapons/nailgun/inspect8", CHAN_AUTO);
-				if(PB_GetMagEmpty) {PB_SpawnCasing("EmptyNailgunDrum", 12, 2.5, 10.25,frandom(2,5),frandom(1,3),frandom(2,4));}
+				if(PB_GetMagEmpty()) {PB_SpawnCasing("EmptyNailgunDrum", 12, 2.5, 10.25,frandom(2,5),frandom(1,3),frandom(2,4));}
 				PB_SetMagUnloaded(true);
 				PB_SetChamberEmpty(true);
 			}
 			N3N1 FG 1 {
 				A_SetRoll(roll+0.2, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NB");}
+				setNailgunSprite("N0NB");
 			}
-			N3N1 H 1 {
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NB");}
-			}
+			N3N1 H 1 setNailgunSprite("N0NB");
 			N3N1 IJKLMNOPQRST 1 {
 				A_SetRoll(roll+0.2, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NB");}
+				setNailgunSprite("N0NB");
 			}
 			TNT1 A 0 A_StartSound("weapons/nailgun/inspect3", CHAN_AUTO)
 			N3N1 UVWX 1 {
 				A_SetRoll(roll-0.4);
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NB");}
+				setNailgunSprite("N0NB");
 			}
 			TNT1 A 0 A_StartSound("weapons/nailgun/inspect6", CHAN_AUTO)
 			N3N1 YZ 1 {
 				A_SetRoll(roll-0.4);
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NB");}
+				setNailgunSprite("N0NB");
 			}
 			N3N2 ABCDEFGHIJKLMN 1 {
 				A_SetRoll(roll-0.3, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NC");}
+				setNailgunSprite("N0NC");
 			}
 			N3N2 OPQRSTUVWXYZ 1 {
 				A_SetRoll(roll+0.3, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0NC");}
+				setNailgunSprite("N0NC");
 			}
 			N3N3 ABCDEC 1 {
 				A_SetRoll(roll-0.1, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0ND");}
+				setNailgunSprite("N0ND");
 			}
 			TNT1 A 0 {
 				A_StartSound("weapons/nailgun/inspect4", CHAN_AUTO);
@@ -884,12 +878,10 @@ class PB_Nailgun : PB_WeaponBase
 			}
 			N3N3 GHIJKL 1 {
 				A_SetRoll(roll+0.1, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0ND");}
+				setNailgunSprite("N0ND");
 			}
 			TNT1 A 0 A_StartSound("weapons/nailgun/inspect7", CHAN_AUTO);
-			N3N3 MNOPQRSTU 1 {
-				if(PB_GetMagEmpty) {A_SetWeaponSprite("N0ND");}
-			}
+			N3N3 MNOPQRSTU 1 setNailgunSprite("N0ND");
 			TNT1 A 0 PB_SetReloading(false);
 			Goto Ready3;
 		ReloadUnloaded:
@@ -926,72 +918,67 @@ class PB_Nailgun : PB_WeaponBase
 			J4N7 A 0;
 			J4N0 ABCDEFG 1 {
 				A_SetRoll(roll-0.2, SPF_INTERPOLATE);
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N4");}
+				setNailgunSprite("J4N4");
 			}
-			J4N0 HI 1 {
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N4");}
-			}
+			J4N0 HI 1 setNailgunSprite("J4N4");
 			J4N0 JKLMNOPQ 1 {
 				A_SetRoll(roll-0.1, SPF_INTERPOLATE);
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N4");}
+				setNailgunSprite("J4N4");
 			}
-			TNT1 A 0 A_StartSound("weapons/nailgun/inspect4", CHAN_AUTO)
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect4", CHAN_AUTO);
 			J4N0 RSTUVWXY 1 {
 				A_SetRoll(roll+0.1, SPF_INTERPOLATE);
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N4");}
+				setNailgunSprite("J4N4");
 			}
-			J4N0 Z 1 {
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N4");}
-			}
-			J4N1 AB 1 {
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N5");}
-			}
+			J4N0 Z 1 setNailgunSprite("J4N4");
+			J4N1 AB 1 setNailgunSprite("J4N5");
 			TNT1 A 0 {
 				A_StartSound("weapons/nailgun/inspect8", CHAN_AUTO);
-				if(PB_GetMagEmpty()) {PB_SpawnCasing("EmptyNailgunDrum_Javelin", 12, 2.5, 10.25,frandom(2,5),frandom(1,3),frandom(2,4));}
+				if(PB_GetMagEmpty())
+				{
+					PB_SpawnCasing("EmptyNailgunDrum_Javelin", 12, 2.5, 10.25,frandom(2,5),frandom(1,3),frandom(2,4));
+				}
 				PB_SetMagUnloaded(true);
 			}
-			J4N1 CDE 1 {
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N5");}
-			}
+			J4N1 CDE 1 setNailgunSprite("J4N5");
 			J4N1 FG 1 {
 				A_SetRoll(roll+0.2, SPF_INTERPOLATE);
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N5");}
+				setNailgunSprite("J4N5");
 			}
 			J4N1 H 1 {
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N5");}
+				setNailgunSprite("J4N5");
 			}
 			J4N1 IJKLMNOP 1 {
 				A_SetRoll(roll+0.2, SPF_INTERPOLATE);
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N5");}
+				setNailgunSprite("J4N5");
 			}
 		ContinueReloadJavelin:
 			J4N1 QRST 1 {
 				A_SetRoll(roll+0.2, SPF_INTERPOLATE);
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N5");}
+				setNailgunSprite("J4N5");
 			}
-			TNT1 A 0 A_StartSound("weapons/nailgun/inspect3", CHAN_AUTO)
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect3", CHAN_AUTO);
 			J4N1 UVWX 1 {
 				A_SetRoll(roll-0.4, SPF_INTERPOLATE);
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N5");}
+				setNailgunSprite("J4N5");
 			}
-			TNT1 A 0 A_StartSound("weapons/nailgun/inspect5", CHAN_AUTO)
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect5", CHAN_AUTO);
 			J4N1 YZ 1 {
 				A_SetRoll(roll-0.4, SPF_INTERPOLATE);
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N5");}
+				setNailgunSprite("J4N5");
 			}
-			TNT1 A 0 A_StartSound("weapons/nailgun/inspect6", CHAN_AUTO)
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect6", CHAN_AUTO);
 			J4N2 ABCDEFGHIJKLMN 1 {
 				A_SetRoll(roll-0.3, SPF_INTERPOLATE);
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N6");}
+				setNailgunSprite("J4N6");
 			}
 			J4N2 OPQRSTUVWXYZ 1 {
 				A_SetRoll(roll+0.3, SPF_INTERPOLATE);
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N6");}
+				setNailgunSprite("J4N6");
 			}
 			J4N3 ABCDEF 1 {
 				A_SetRoll(roll-0.1, SPF_INTERPOLATE);
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N7");}
+				setNailgunSprite("J4N6");
 			}
 			TNT1 A 0 {
 				A_StartSound("weapons/nailgun/inspect4", CHAN_AUTO);
@@ -1004,9 +991,7 @@ class PB_Nailgun : PB_WeaponBase
 				PB_SetMagUnloaded(false);
 				PB_SetMagEmpty(false);
 			}
-			J4N3 GHIJK 1 {
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J4N7");}
-			}
+			J4N3 GHIJK 1 setNailgunSprite("J4N7");
 			TNT1 A 0 A_JumpIf(PB_GetChamberEmpty(),"LoadChamberJavelin")
 			TNT1 A 0 PB_SetReloading(false)
 			Goto Ready3
@@ -1024,52 +1009,47 @@ class PB_Nailgun : PB_WeaponBase
 		ReloadUnloadedJavelin:
 			TNT1 A 0 A_StartSound("weapons/nailgun/inspect1", CHAN_AUTO);
 			J6N0 A 0;
-			J6N1 ABCDEFG 1 {
-				if(PB_GetChamberEmpty()) {A_SetWeaponSprite("J6N0");}
-			}
+			J6N1 ABCDEFG 1 setNailgunSprite("J6N0");
 			Goto ContinueReloadJavelin;
 		Unload:
 			TNT1 A 0 A_JumpIfInventory(getJavelinMode(), "UnloadJavelin");
 			N3N0 ABCDEFG 1 {
 				A_SetRoll(roll-0.2, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty()) {A_SetWeaponSprite("N0NA");}
+				setNailgunSprite("N0NA");
 			}
-			N3N0 HI 1 {
-				if(PB_GetMagEmpty()) {A_SetWeaponSprite("N0NA");}
-			}
+			N3N0 HI 1 setNailgunSprite("N0NA");
 			N3N0 KLMNOPQ 1 {
 				A_SetRoll(roll-0.1, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty()) {A_SetWeaponSprite("N0NA");}
+				setNailgunSprite("N0NA");
 			}
-			TNT1 A 0 A_StartSound("weapons/nailgun/inspect4", CHAN_AUTO)
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect4", CHAN_AUTO);
 			N3N0 RSTUVWXY 1 {
 				A_SetRoll(roll+0.1, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty()) {A_SetWeaponSprite("N0NA");}
+				setNailgunSprite("N0NA");
 			}
-			N3N0 Z 1 {
-				if(PB_GetMagEmpty()) {A_SetWeaponSprite("N0NA");}
-			}
+			N3N0 Z 1 setNailgunSprite("N0NA");
 			N3N1 ABCDE 1 {
 				A_SetRoll(roll+0.2, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty()) {A_SetWeaponSprite("N0NB");}
+				setNailgunSprite("N0NB");
 			}
 			TNT1 A 0 {
 				A_StartSound("weapons/nailgun/inspect8", CHAN_AUTO);
-				if(PB_GetMagEmpty()) {PB_SpawnCasing("EmptyNailgunDrum", 12, 2.5, 10.25,frandom(2,5),frandom(1,3),frandom(2,4));}
+				if(PB_GetMagEmpty())
+				{
+					PB_SpawnCasing("EmptyNailgunDrum", 12, 2.5, 10.25,frandom(2,5),frandom(1,3),frandom(2,4));
+				}
 				PB_UnloadMag("PB_NailgunAmmo","PB_HighCalMag",1,1,0,0,"PB_HighCalBox");
 				PB_SetMagUnloaded(true);
 				PB_SetChamberEmpty(true);
 			}
 			N3N1 FG 1 {
 				A_SetRoll(roll+0.2, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty()) {A_SetWeaponSprite("N0NB");}
+				setNailgunSprite("N0NB");
 			}
-			N3N1 H 1 {
-				if(PB_GetMagEmpty()) {A_SetWeaponSprite("N0NB");}
-			}
+			N3N1 H 1 setNailgunSprite("N0NB");
 			N3N1 IJ 1 {
 				A_SetRoll(roll+0.2, SPF_INTERPOLATE);
-				if(PB_GetMagEmpty()) {A_SetWeaponSprite("N0NB");}
+				setNailgunSprite("N0NB");
 			}
 			N3N8 HGFEDCBA 1;
 			TNT1 A 0 PB_SetReloading(false);
@@ -1093,7 +1073,10 @@ class PB_Nailgun : PB_WeaponBase
 			J3N8 ABCDEFGHIJ 1;
 			TNT1 A 0 {
 				A_StartSound("weapons/nailgun/inspect5", CHAN_AUTO);
-				if(PB_GetMagEmpty()) {PB_SpawnCasing("EmptyNailgunDrum", 12, 2.5, 10.25,frandom(2,5),frandom(1,3),frandom(2,4));}
+				if(PB_GetMagEmpty()) 
+				{
+					PB_SpawnCasing("EmptyNailgunDrum", 12, 2.5, 10.25,frandom(2,5),frandom(1,3),frandom(2,4));
+				}
 				PB_UnloadMag("PB_NailgunAmmo","PB_HighCalMag",20,1,0,0,"PB_HighCalBox");
 				PB_SetMagUnloaded(true);
 				PB_SetChamberEmpty(true);
@@ -1123,8 +1106,6 @@ class PB_Nailgun : PB_WeaponBase
 			N1N0 D 1;
 			Goto Ready3;
 			
-		
-		
 		FlashKickingJavelin:
 			J5N0 ABCDEFGHIJKLMN 1;
 			J0N0 D 1;
