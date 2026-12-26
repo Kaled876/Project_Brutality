@@ -297,7 +297,7 @@ class PB_Nailgun : PB_WeaponBase
 			N0N0 VWXYZ 1 {
 				A_Setroll(roll+0.5, SPF_INTERPOLATE);
 				return A_DoPBWeaponAction();
-			};
+			}
 			N0N1 ABCDEF 1 {
 				A_Setroll(roll+0.5, SPF_INTERPOLATE);
 				return A_DoPBWeaponAction();
@@ -1146,6 +1146,6 @@ class PB_NailgunAmmo : PB_WeaponAmmo
 	Inventory.MaxAmount 120;
 	Ammo.BackpackAmount 0;
 	Ammo.BackpackMaxAmount 120;
-	+INVENTORY.IGNORESKILL
+	+INVENTORY.IGNORESKILL;
 	Inventory.Icon "NLMGF0";
 }
