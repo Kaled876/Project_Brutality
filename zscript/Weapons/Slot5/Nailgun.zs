@@ -265,6 +265,29 @@ class PB_Nailgun : PB_WeaponBase
 		invoker.fireSequence = set;
 	}
 
+	action state Nailgun_WeaponSpecial()
+	{
+		A_SetInventory("GoWeaponSpecialAbility", 0);
+		PB_SetReloading(true);
+		HandleNailgunCrosshair();
+
+		//Time to go to Javelin
+		if(getJavelinMode())
+		{
+			A_Print("$PB_NAILGUN_JAVELIN");
+			A_SetCrosshair(-1);
+			A_StartSound("weapons/nailgun/up", CHAN_AUTO);
+			return ResolveState("JavelinSwitchAnimation")
+		}
+		//Go back! Go back! Go back!
+		else
+		{
+			A_Print("$PB_NAILGUN_NAIL");
+			A_SetCrosshair(-1);
+			A_StartSound("weapons/nailgun/up", CHAN_AUTO);
+			return ResolveState("NailSwitchAnimation")
+		}
+	}
 	action void HandleNailgunCrosshair()
 	{
 		if(getJavelinMode()) {
@@ -387,7 +410,7 @@ class PB_Nailgun : PB_WeaponBase
 			N0N7 AB 1 A_DoPBWeaponAction();
 			TNT1 A 0 {
 				A_StartSound("weapons/nailgun/inspect4", CHAN_AUTO);
-				A_Setroll(0);
+				PB_Setroll(0);
 				}
 			N0N7 CDEFGH 1 A_DoPBWeaponAction();
 			TNT1 A 0 A_StartSound("weapons/nailgun/inspect7", CHAN_AUTO);
@@ -553,7 +576,7 @@ class PB_Nailgun : PB_WeaponBase
 			TNT1 A 0 {
 				A_WeaponOffset(0,32);
 				PB_SetRoll(0);
-				handleNailgunCrosshair();
+				HandleNailgunCrosshair();
 				A_ClearOverlays(COOLING_OVERLAY);
 			}
 			N9N0 ABCDEF 0;
@@ -581,7 +604,7 @@ class PB_Nailgun : PB_WeaponBase
 			N9N2 ABCDEFGHIJKL 0;
 			TNT1 A 0 {
 				A_WeaponOffset(0,32);
-				handleNailgunCrosshair();
+				HandleNailgunCrosshair();
 			}
 			TNT1 A 0 PB_JumpIfNoAmmo();
 			TNT1 A 0 A_JumpIfInventory(getJavelinMode(), "FireJavelin");
@@ -605,7 +628,7 @@ class PB_Nailgun : PB_WeaponBase
 			TNT1 A 0 {
 				A_WeaponOffset(0,32);
 				PB_SetRoll(0);
-				handleNailgunCrosshair();
+				HandleNailgunCrosshair();
 			}
 			N9N3 ABCDEFGHIJKLMNOPQRSTUVWXYZ 0;
 			TNT1 A 0 A_JumpIf(getJavelinMode(), "AltFireJavelin");
@@ -1087,6 +1110,88 @@ class PB_Nailgun : PB_WeaponBase
 			J3N9 FGHIJ 1;
 			TNT1 A 0 PB_SetReloading(false);
 			Goto Ready3;
+		JavelinSwitchAnimation:
+			N6N0 ABCD 1; 
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect6", CHAN_AUTO);
+			N6N0 EFGHIJKLMNOPQ 1;
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect4", CHAN_AUTO);
+			N6N0 RSTUVWXYZ 1;
+			N6N1 ABCDEF 1;
+			TNT1 A 0 {
+				A_StartSound("weapons/nailgun/inspect8", CHAN_AUTO);
+				if(PB_GetMagEmpty()) {PB_SpawnCasing("EmptyNailgunDrum", 12, 2.5, 10.25,frandom(2,5),frandom(1,3),frandom(2,4));}
+				PB_SetMagUnloaded(true);
+				PB_SetChamberEmpty(true);
+			}
+			N6N1 GHIJ 1;
+			N6N1 KL 1;
+			TNT1 A 0 A_StartSound("weapons/nailgun/modeswitch", CHAN_AUTO);
+			N6N1 MNOPQRSTUVWXYZ 1;
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect2", CHAN_AUTO);
+			N6N2 ABCDEFGHIJKLMNOPQRSTU 1;
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect3", CHAN_AUTO);
+			N6N2 VWXYZ 1;
+			N6N3 ABCDEFG 1;
+			TNT1 A 0 {
+				A_StartSound("weapons/nailgun/inspect4", CHAN_AUTO);
+				setJavelinMode(true);
+				PB_AmmoIntoMag("PB_NailgunAmmo","PB_HighCalMag",100,1);
+				PB_UnloadMag("PB_NailgunAmmo","PB_HighCalMag",1,1,0,min(100, CountInv("PB_NailgunAmmo") - CountInv("PB_NailgunAmmo") % 20));
+				A_SetInventory("PB_NailgunAmmo",CountInv("PB_NailgunAmmo") / 20);
+				SetAmmoCapacity("PB_NailgunAmmo",6);
+				PB_SetMagUnloaded(false);
+				PB_SetMagEmpty(false);
+			}
+			N6N3 HIJKLMNOPQRST 1 ;
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect2", CHAN_AUTO);
+			N6N3 UVV 1;
+			TNT1 A 0 A_StartSound("weapons/nailgun/loadjavelin", CHAN_AUTO);
+			N6N3 WXYZ 1;
+			N6N4 ABCDEFGH 1;
+			TNT1 A 0 PB_SetChamberEmpty(false);
+			N6N4 IJKLM 1;
+			TNT1 A 0 PB_SetReloading(true);
+			TNT1 A 0 HandleNailgunCrosshair();
+			Goto Ready3;
+
+		NailSwitchAnimation:
+			N7N0 ABCDEFG 1;
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect2", CHAN_AUTO);
+			N7N0 HIJKLM 1;
+			TNT1 A 0 A_StartSound("weapons/nailgun/loadjavelin", CHAN_AUTO);
+			N7N0 NOPQRST 1;
+			TMT1 A 0 PB_SetChamberEmpty(true);
+			N7N0 UVWXYZ 1;
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect3", CHAN_AUTO);
+			N7N1 ABCDEFGH 1;
+			TNT1 A 0 A_StartSound("weapons/nailgun/modeswitch", CHAN_AUTO);
+			N7N1 IJKLMNOPQRSTUVWXYZ 1;
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect4", CHAN_AUTO);
+			N7N2 ABCDEFGHI 1;
+			TNT1 A 0 {
+				A_StartSound("weapons/nailgun/inspect8", CHAN_AUTO);
+				if(PB_GetMagEmpty()) {PB_SpawnCasing("EmptyNailgunDrum_Javelin", 12, 2.5, 10.25,frandom(2,5),frandom(1,3),frandom(2,4));}
+				PB_SetMagUnloaded(true);
+			}
+			N7N2 JKLMNO 1;
+			N7N2 PQRSTUVWXYZ 1;
+			TNT1 A 0 A_StartSound("weapons/nailgun/inspect6", CHAN_AUTO);
+			N7N3 ABCDEFGHIJKLMNOPQRSTUVWXYZ 1;
+			N7N4 ABCDEFGHIJK 1;
+			TNT1 A 0 {
+				A_StartSound("weapons/nailgun/inspect4", CHAN_AUTO);
+				setJavelinMode(false);
+				SetAmmoCapacity("PB_NailgunAmmo",120);
+				A_SetInventory("PB_NailgunAmmo",CountInv("PB_NailgunAmmo") * 20);
+				PB_AmmoIntoMag("PB_NailgunAmmo","PB_HighCalMag",120,1);
+				PB_SetChamberEmpty(false);
+				PB_SetMagUnloaded(false);
+				PB_SetMagEmpty(false);
+			}
+			N7N4 LMNOPQRSTUVWXYZ 1;
+			N7N5 AB 1;
+			TNT1 A 0 HandleNailgunCrosshair();
+			Goto Ready3;
 
 		FlashPunching:
 			TNT1 A 0 A_Overlay(COOLING_LAYER,"Cooling",true);
@@ -1142,10 +1247,7 @@ class PB_Nailgun : PB_WeaponBase
 
 class PB_NailgunAmmo : PB_WeaponAmmo
 {
-	Inventory.Amount 0;
 	Inventory.MaxAmount 120;
-	Ammo.BackpackAmount 0;
 	Ammo.BackpackMaxAmount 120;
 	+INVENTORY.IGNORESKILL;
-	Inventory.Icon "NLMGF0";
 }
