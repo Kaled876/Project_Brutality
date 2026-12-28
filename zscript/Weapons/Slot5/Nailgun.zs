@@ -317,10 +317,7 @@ class PB_Nailgun : PB_WeaponBase
 				return A_DoPBWeaponAction();
 			}
 			TNT1 A 0 A_StartSound("weapons/nailgun/inspect1", CHAN_AUTO)
-			N0N0 VWXYZ 1 {
-				A_SetRoll(roll+0.5, SPF_INTERPOLATE);
-				return A_DoPBWeaponAction();
-			}
+			N0N0 VWXYZ 1;
 			N0N1 ABCDEF 1 {
 				A_Setroll(roll+0.5, SPF_INTERPOLATE);
 				return A_DoPBWeaponAction();
