@@ -277,7 +277,7 @@ class PB_Nailgun : PB_WeaponBase
 			A_Print("$PB_NAILGUN_JAVELIN");
 			A_SetCrosshair(-1);
 			A_StartSound("weapons/nailgun/up", CHAN_AUTO);
-			return ResolveState("JavelinSwitchAnimation")
+			return ResolveState("JavelinSwitchAnimation");
 		}
 		//Go back! Go back! Go back!
 		else
@@ -285,7 +285,7 @@ class PB_Nailgun : PB_WeaponBase
 			A_Print("$PB_NAILGUN_NAIL");
 			A_SetCrosshair(-1);
 			A_StartSound("weapons/nailgun/up", CHAN_AUTO);
-			return ResolveState("NailSwitchAnimation")
+			return ResolveState("NailSwitchAnimation");
 		}
 	}
 	action void HandleNailgunCrosshair()
@@ -1247,7 +1247,10 @@ class PB_Nailgun : PB_WeaponBase
 
 class PB_NailgunAmmo : PB_WeaponAmmo
 {
-	Inventory.MaxAmount 120;
-	Ammo.BackpackMaxAmount 120;
-	+INVENTORY.IGNORESKILL;
+	default
+	{
+		Inventory.MaxAmount 120;
+		Ammo.BackpackMaxAmount 120;
+		+INVENTORY.IGNORESKILL;
+	}
 }
